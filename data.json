@@ -210,7 +210,17 @@
     "أسود",
     "فضي"
    ],
-   "since": "2026-11-10"
+   "since": "2026-11-10",
+   "cimgs": {
+    "فضي": [
+     "img/fort-gx2-2wd-silver-2.jpg",
+     "img/fort-gx2-2wd-silver-3.jpg",
+     "img/fort-gx2-2wd-silver-4.jpg",
+     "img/fort-gx2-2wd-silver-5.jpg",
+     "img/fort-gx2-2wd-silver-6.jpg",
+     "img/fort-gx2-2wd-silver-7.jpg"
+    ]
+   }
   },
   "تويوتا فورتشنر GX2 4X4 بنزين": {
    "price": 127000,
