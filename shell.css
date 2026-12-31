@@ -1,0 +1,108 @@
+/* الهوية الجديدة: أحمر وأسود، أبيض ورمادي هادئ — طبقة إضافية فوق الموقع الحالي */
+:root{--k-ink:#111214;--k-red:#C4161C;--k-bg:#F5F5F6;--k-line:#E4E4E7;--k-mut:#5B5B63;--k-ok:#0B6B3A;--k-okbg:#E6F4EC}
+body.k{background:var(--k-bg);color:var(--k-ink);padding-bottom:84px;font-family:"IBM Plex Sans Arabic",Cairo,Tajawal,system-ui,sans-serif}
+body.k .float,body.k #floatWa,body.k #floatCall,body.k .admfab{display:none!important}
+body.k.adm .admfab{display:flex!important;bottom:92px}
+/* الأقسام حسب الشاشة */
+body.k .hero,body.k .trust,body.k #fresh,body.k #cars,body.k #want,body.k #pay,body.k #reviews,body.k #visit,body.k #why,body.k footer,body.k #kfin,body.k #kct,body.k #khm{display:none!important}
+body.k[data-v=home] #khm,body.k[data-v=home] #cars,body.k[data-v=home] #fresh:not([hidden]){display:block!important}
+body.k[data-v=cars] #cars{display:block!important}
+body.k[data-v=finance] #kfin,body.k[data-v=finance] #pay,body.k[data-v=finance] #want{display:block!important}
+body.k[data-v=contact] #kct,body.k[data-v=contact] #visit,body.k[data-v=contact] #reviews,body.k[data-v=contact] #why,body.k[data-v=contact] footer{display:block!important}
+/* الرأس */
+body.k header.top{background:var(--k-ink)!important;border-bottom:3px solid var(--k-red)}
+body.k header.top .hcall{display:none}
+/* بداية الرئيسية */
+#khm{padding:14px 16px 0}
+#khm h1{font-size:21px;line-height:1.35;margin:0 0 4px;font-weight:800}#khm h1 span{color:var(--k-red)}
+#khm p{margin:0;color:var(--k-mut);font-size:14px}
+body.k[data-v=home] #cars h2,body.k[data-v=home] #cars .sub,body.k[data-v=home] #cmpBar{display:none!important}
+body.k[data-v=home] #sbar .chips,body.k[data-v=home] #sbar #fTgl,body.k[data-v=home] #sbar label,body.k[data-v=home] .tbar,body.k[data-v=home] #chips,body.k[data-v=home] #types,body.k[data-v=home] #models{display:none!important}
+body.k[data-v=home] #grid .brandh,body.k[data-v=home] #grid .card:not(.hm){display:none!important}
+#kall{display:none;margin:4px 16px 16px}body.k[data-v=home] #kall{display:block}
+#kall button,.kbtn{font:inherit;font-weight:700;min-height:48px;border-radius:12px;border:0;background:var(--k-ink);color:#fff;width:100%;font-size:16px;cursor:pointer}
+/* البحث */
+body.k #cars .srch input,body.k #q{min-height:48px;border-radius:12px;border:1px solid var(--k-line);background:#fff;font-size:16px;padding-inline:14px}
+/* الفلاتر */
+body.k #sbar{background:var(--k-bg)}
+#types{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#types::-webkit-scrollbar{display:none}
+body.k .chip{min-height:44px;border-radius:22px;font-weight:700;border:1px solid var(--k-line);background:#fff;color:var(--k-ink);white-space:nowrap;flex:0 0 auto}
+body.k .chip[aria-pressed=true]{background:var(--k-ink);color:#fff;border-color:var(--k-ink)}
+.kscr{position:relative}
+.kscr::after{content:"‹";position:absolute;inset-block:0 8px;left:0;width:34px;display:flex;align-items:center;justify-content:flex-start;padding-left:6px;font-size:26px;font-weight:800;color:var(--k-red);background:linear-gradient(90deg,var(--k-bg) 40%,rgba(245,245,246,0));pointer-events:none}
+.kscr.end::after{display:none}
+#fsheetBg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10050;display:none}
+#fsheet{position:fixed;inset-inline:0;bottom:0;z-index:10051;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px 20px;max-height:82vh;overflow:auto;display:none}
+body.kf #fsheetBg,body.kf #fsheet{display:block}
+#fsheet h3{margin:0 0 10px;font-size:18px}#fsheet h4{margin:14px 0 8px;font-size:14px;color:var(--k-mut)}
+#fsheet .chips{display:flex;flex-wrap:wrap;gap:8px;overflow:visible!important}
+#fsheet select{min-height:48px;border-radius:12px;width:100%;font-size:16px}
+#fsheet .fa{display:flex;gap:10px;margin-top:16px}#fsheet .fa button{flex:1}
+.kclr{background:#fff!important;color:var(--k-ink)!important;border:1.5px solid var(--k-ink)!important}
+body.k body.fo #fuels{display:flex}
+#fsheet #fuels,#fsheet #colorsF{display:flex!important;flex-wrap:wrap}
+#ktb{display:flex;gap:8px;align-items:center;margin:0 0 10px}
+#ktb button{min-height:44px;border-radius:12px;border:1px solid var(--k-line);background:#fff;font:inherit;font-weight:700;padding:0 14px;cursor:pointer}
+#ktb #kfb{background:var(--k-ink);color:#fff;border-color:var(--k-ink)}
+body.k[data-v=home] #ktb{display:none}
+/* البطاقة الموحدة */
+body.k #grid{display:grid;grid-template-columns:1fr;gap:14px}
+body.k #grid .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--k-line);border-radius:16px;box-shadow:0 2px 10px rgba(17,18,20,.06);overflow:hidden;position:relative}
+body.k .card .pic{height:auto}body.k .card .pic.has img{aspect-ratio:16/9;width:100%;object-fit:cover}
+body.k .card .pic:not(.has){aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#ECECEE;color:#B9B9C0}
+body.k .card .body{padding:12px 14px 14px;gap:6px}
+body.k .card h3{font-size:18px;margin:0}
+body.k .card .meta{font-size:13px;color:var(--k-mut);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+body.k .card .price{font-size:19px;font-weight:800;color:var(--k-ink)}
+.kst{display:inline-block;font-size:12.5px;font-weight:700;border-radius:8px;padding:3px 9px;background:var(--k-okbg);color:var(--k-ok)}
+.kst.no{background:#EEE;color:#555}.kst.soon{background:#FFF3D6;color:#7A4A08}
+body.k .card .acts{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+body.k .card .acts .cash,body.k .card .acts .inst{display:flex!important;justify-content:center;align-items:center;min-height:48px;border-radius:12px;font-weight:800;font-size:15px;text-decoration:none}
+body.k .card .acts .cash{background:var(--k-red);color:#fff;border:0}
+body.k .card .acts .inst{background:var(--k-ink);color:#fff;border:0}
+body.k .card .acts .dtl{display:none!important}
+body.k .card.soldc .acts{grid-template-columns:1fr}
+.kr2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.kr2 button{min-height:44px;border-radius:12px;border:1px solid var(--k-line);background:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:var(--k-ink)}
+.kcalc{display:none;background:var(--k-bg);border-radius:12px;padding:12px;margin-top:4px}
+.kcalc.on{display:block}
+.kcalc label{display:block;font-size:13px;color:var(--k-mut);margin:6px 0 4px}
+.kcalc select{min-height:46px;border-radius:10px;font-size:16px}
+.kcalc .kres{margin-top:10px;font-size:15px;line-height:1.7}.kcalc .kres b{font-size:22px;color:var(--k-red)}
+.kcalc .kn{font-size:12px;color:var(--k-mut);margin-top:6px}
+body.k .favb{top:10px;left:10px;width:40px;height:40px}
+/* التمويل والتواصل */
+#kfin,#kct{padding:14px 16px 0}
+#kfin h2,#kct h2{margin:0 0 10px;font-size:22px}
+.kcard{background:#fff;border:1px solid var(--k-line);border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(17,18,20,.05);margin-bottom:12px}
+#kct .row{display:grid;gap:10px}
+#kct a.kbtn{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:52px}
+#kct a.wa{background:#128C4A}#kct a.cl{background:var(--k-red)}
+#kct .kdata{font-size:14px;color:var(--k-mut);line-height:1.9}
+/* الشريط السفلي */
+#knav{position:fixed;inset-inline:0;bottom:0;z-index:10040;height:72px;background:#fff;border-top:1px solid var(--k-line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px rgba(17,18,20,.06)}
+#knav button{all:unset;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12.5px;font-weight:700;color:var(--k-mut);cursor:pointer;min-height:56px}
+#knav button svg{width:24px;height:24px}
+#knav button[aria-current=page]{color:var(--k-red)}
+#knav button[aria-current=page]::before{content:"";position:absolute;top:0;width:36px;height:3px;background:var(--k-red);border-radius:0 0 3px 3px}
+#knav button{position:relative}
+body.k .toast,body.k #toast{bottom:90px}
+@media(min-width:760px){body.k #grid{grid-template-columns:repeat(2,1fr)}}
+body.k #fTgl{display:none!important}
+body.k #cars h2,body.k #cars .sub{display:none!important}
+/* الرئيسية: بطاقات مضغوطة، ثلاث في أول شاشة تقريبًا */
+body.k[data-v=home] #grid{gap:10px}
+body.k[data-v=home] #grid .card.hm{flex-direction:row;align-items:stretch;min-height:104px}
+body.k[data-v=home] .card .pic{flex:0 0 38%;max-width:38%}
+body.k[data-v=home] .card .pic.has img{aspect-ratio:auto;height:100%;min-height:104px}
+body.k[data-v=home] .card .pic:not(.has){aspect-ratio:auto;min-height:104px}
+body.k[data-v=home] .card .body{padding:8px 10px;gap:3px;justify-content:center;flex:1;min-width:0}
+body.k[data-v=home] .card h3{font-size:15.5px}
+body.k[data-v=home] .card .price{font-size:15px}
+body.k[data-v=home] .card .acts,body.k[data-v=home] .card .kr2,body.k[data-v=home] .card .kcalc{display:none!important}
+body.k[data-v=home] .card .favb{top:6px;left:6px;width:34px;height:34px}
+body.k[data-v=home] #sbar{position:static}
+body.k[data-v=home] .kscr{display:none!important}
+.kcalc select{width:100%!important;max-width:none!important}
+#ktb{flex-wrap:wrap}#ktb label{margin-inline-start:auto;font-size:0}#ktb select{min-height:44px;border-radius:12px;font-size:14px;max-width:150px}
