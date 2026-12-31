@@ -2,23 +2,9 @@
 (function(){
 var d=document,B=d.body;if(!window.cars||!window.render)return;
 B.classList.add("k");
-var RATE=+((window.DATA&&DATA.set&&DATA.set.rate)||5.5); /* نسبة تقديرية — يراجعها صاحب المعرض */
-var DOWN=[0,10,20,30,40,50],MON=[12,24,36,48,60],KS={d:20,m:48};
 function el(t,c,h){var e=d.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function $$(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s))}
 function fmt(n){return Math.round(n).toLocaleString("en-US")+" ر.س"}
-/* ---------- حاسبة الأقساط (مشتركة بين البطاقة وصفحة التمويل) ---------- */
-function mkCalc(getP,host){
-  var w=el("div","kcalc"),id="kc"+Math.random().toString(36).slice(2,7);
-  w.innerHTML='<label for="'+id+'d">الدفعة الأولى</label><select id="'+id+'d">'+DOWN.map(function(x){return '<option value="'+x+'"'+(x===KS.d?" selected":"")+'>'+(x?x+"%":"بدون دفعة أولى")+'</option>'}).join("")+'</select>'+
-   '<label for="'+id+'m">مدة التقسيط</label><select id="'+id+'m">'+MON.map(function(x){return '<option value="'+x+'"'+(x===KS.m?" selected":"")+'>'+x+" شهر ("+(x/12)+(x===12?" سنة":" سنوات")+")</option>"}).join("")+'</select>'+
-   '<div class="kres" aria-live="polite"></div><div class="kn">تقدير تقريبي، والقسط النهائي حسب جهة التمويل وموافقتها.</div>';
-  var sd=w.querySelector("#"+id+"d"),sm=w.querySelector("#"+id+"m"),rs=w.querySelector(".kres");
-  function calc(){var P=getP();if(!P){rs.textContent="اختر سيارة أولًا.";return}KS.d=+sd.value;KS.m=+sm.value;
-    var dp=P*KS.d/100,fin=P-dp,yrs=KS.m/12,tot=fin*(1+RATE/100*yrs),mo=tot/KS.m;
-    rs.innerHTML='القسط الشهري التقريبي<br><b>'+fmt(mo)+'</b><br>دفعة أولى: '+fmt(dp)+' · لمدة '+KS.m+' شهر';
-    $$(".kcalc select").forEach(function(s){if(s!==sd&&s.id.slice(-1)==="d")s.value=KS.d;if(s!==sm&&s.id.slice(-1)==="m")s.value=KS.m})}
-  sd.addEventListener("change",calc);sm.addEventListener("change",calc);w.__calc=calc;return w}
 /* ---------- الشاشات والشريط السفلي ---------- */
 var VIEWS={home:"الرئيسية",cars:"السيارات",finance:"التمويل",contact:"تواصل"},ICON={
 home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -31,8 +17,7 @@ B.appendChild(nav);
 var MAP={cars:"cars",want:"finance",pay:"finance",visit:"contact",why:"contact",reviews:"contact",fresh:"home"};
 function setView(v,top){B.dataset.v=v;$$("#knav button").forEach(function(b){if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   if(v==="finance"&&window.__openAcc)try{__openAcc("want")}catch(e){}
-  if(v==="finance"){var c=d.getElementById("kfcar");if(c)fillCars()}
-  if(top)window.scrollTo(0,0);try{history.replaceState(null,"",v==="home"?location.pathname+location.search:"#v="+v)}catch(e){}}
+    if(top)window.scrollTo(0,0);try{history.replaceState(null,"",v==="home"?location.pathname+location.search:"#v="+v)}catch(e){}}
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute("href").slice(1);if(MAP[id]){e.preventDefault();e.stopPropagation();setView(MAP[id]);setTimeout(function(){var t=d.getElementById(id);if(t&&t.scrollIntoView)t.scrollIntoView()},60)}},true);
 /* ---------- بداية الرئيسية ---------- */
 var cs=d.getElementById("cars"),hm=el("div","","<h1>سيارتك الجديدة <span>تبدأ من هنا</span></h1><p>موديلات 2026 · كاش أو أقساط · شحن لجميع المدن</p>");hm.id="khm";cs.parentNode.insertBefore(hm,cs);
@@ -73,20 +58,18 @@ function decorate(){var n=0;$$("#grid .card").forEach(function(card){
   var meta=card.querySelector(".meta");
   if(meta&&!meta.querySelector(".kst")){var st=c.status==="sold"?["تم البيع","no"]:(c._lb&&/قريب/.test(c._lb)?[c._lb,"soon"]:["متوفرة","" ]);meta.insertAdjacentHTML("beforeend",'<span class="kst '+st[1]+'">'+st[0]+'</span>')}
   var body=card.querySelector(".body");if(!body||c.status==="sold")return;
-  var P=basePrice(c)*1.15;
-  var r2=el("div","kr2");var cb=el("button","","🧮 احسب القسط"),sb=el("button","","↗ مشاركة");cb.type=sb.type="button";r2.appendChild(cb);r2.appendChild(sb);
-  var cw=P?mkCalc(function(){return P}):null;
-  if(!P){cb.style.display="none";r2.style.gridTemplateColumns="1fr"}
-  cb.addEventListener("click",function(e){e.stopPropagation();cw.classList.toggle("on");if(cw.classList.contains("on"))cw.__calc()});
+  var P=Math.round(basePrice(c)*1.15);
+  var r2=el("div","kr2");var cb=el("a","kask","🧮 اطلب حسبتك"),sb=el("button","","↗ مشاركة");sb.type="button";cb.target="_blank";cb.rel="noopener";
+  setT(cb,"inst","السلام عليكم، أرغب بحسبة تقسيط لسيارة "+c.b+" "+c.n+" موديل "+c.y+(P?"، سعرها "+fmt(P)+" شامل الضريبة":"")+" من "+SHOP);
+  r2.appendChild(cb);r2.appendChild(sb);
   sb.addEventListener("click",function(e){e.stopPropagation();share(c)});
-  body.appendChild(r2);if(cw)body.appendChild(cw)})}
+  cb.addEventListener("click",function(e){e.stopPropagation()});
+  body.appendChild(r2)})}
 var _r=window.render;window.render=function(f){_r(f);decorate();fcount()};
-/* ---------- صفحة التمويل: حاسبة بنفس خيارات البطاقة ---------- */
-var kf=el("div");kf.id="kfin";kf.innerHTML='<h2>التمويل والأقساط</h2><div class="kcard"><h3 style="margin:0 0 8px;font-size:17px">احسب قسطك</h3><label for="kfcar" style="font-size:13px;color:#5B5B63">السيارة</label><select id="kfcar" style="min-height:46px;border-radius:10px;font-size:16px;width:100%"></select><div id="kfhost"></div></div>';
+/* ---------- صفحة التمويل: بلا حاسبة، زر واتساب فقط ---------- */
+var kf=el("div");kf.id="kfin";kf.innerHTML='<h2>التمويل والأقساط</h2><div class="kcard"><p style="margin:0 0 10px;color:#5B5B63;font-size:14px">أرسل لنا السيارة التي تعجبك ونجهّز لك الحسبة والعرض المناسب.</p><a class="kbtn kask2" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;background:#128C4A">💬 اطلب حسبتك على واتساب</a></div>';
 var wnt=d.getElementById("want");wnt.parentNode.insertBefore(kf,wnt);
-var kfc=null,kfp=0;function fillCars(){var s=d.getElementById("kfcar");if(s.options.length)return;s.innerHTML='<option value="">اختر السيارة</option>'+cars.filter(function(c){return c.status!=="hidden"&&c.status!=="sold"&&basePrice(c)>0&&c.pm!=="hide"}).map(function(c){return '<option value="'+cars.indexOf(c)+'">'+c.b+" "+c.n+"</option>"}).join("");
-  kfc=mkCalc(function(){return kfp});kfc.classList.add("on");d.getElementById("kfhost").appendChild(kfc);
-  s.addEventListener("change",function(){var c=cars[+s.value];kfp=c?basePrice(c)*1.15:0;kfc.__calc()});kfc.__calc()}
+(function(){var a=kf.querySelector(".kask2");setT(a,"inst","السلام عليكم، أرغب بحسبة تقسيط من "+SHOP)})();
 /* ---------- صفحة التواصل: أزرار سريعة من نفس بيانات الموقع الحالية دون تغيير ---------- */
 var kc=el("div");kc.id="kct";var tel=d.querySelector("a.hcall"),wa=d.getElementById("topWa");
 kc.innerHTML='<h2>تواصل معنا</h2><div class="row"><a class="kbtn cl" href="'+(tel?tel.getAttribute("href"):"#")+'">📞 اتصل بنا</a><a class="kbtn wa" target="_blank" rel="noopener" href="'+(wa?wa.href:"#")+'">💬 واتساب</a></div>';
