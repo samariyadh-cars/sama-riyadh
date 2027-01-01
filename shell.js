@@ -78,4 +78,29 @@ var vis=d.getElementById("reviews")||d.getElementById("visit");vis.parentNode.in
 if(/[?&#]admin\b/.test(location.href)||(function(){try{return localStorage.getItem("sama_admin")==="1"}catch(e){return false}})()){B.classList.add("adm");try{localStorage.setItem("sama_admin","1")}catch(e){}}
 var m=(location.hash.match(/^#v=(\w+)/)||[])[1];setView(VIEWS[m]?m:"home");
 try{render(curF)}catch(e){}
+
+/* ---------- تفعيل تنبيه الطلبات على هذا الجوال (يظهر لك أنت فقط في وضع الإدارة) ---------- */
+(function(){if(!B.classList.contains("adm"))return;
+  var b=el("button","","🔔 تنبيه الطلبات");b.id="kbell";b.type="button";B.appendChild(b);
+  var dlg=el("div");dlg.id="kbellp";dlg.hidden=true;dlg.innerHTML='<div class="kcard" style="margin:0"><h3 style="margin:0 0 6px">🔔 تنبيه الطلبات</h3><p style="margin:0 0 8px;color:#5B5B63;font-size:14px">يصلك إشعار على هذا الجوال مع كل طلب جديد من الموقع. تفعّله مرة واحدة.</p><label for="kpk" style="font-size:13px">مفتاح الجوال (المفتاح الخاص بك)</label><input id="kpk" type="password" autocomplete="off" style="min-height:48px;border-radius:12px;width:100%;font-size:16px;border:1px solid #E4E4E7;padding:0 12px"><div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="kbtn" id="kgo">فعّل التنبيه</button><button type="button" class="kbtn kclr" id="kx" style="width:auto;padding:0 16px">إغلاق</button></div><p id="kmsg" aria-live="polite" style="margin:10px 0 0;font-size:14px;line-height:1.7"></p></div>';B.appendChild(dlg);
+  function msg(t,bad){var m=d.getElementById("kmsg");m.textContent=t;m.style.color=bad?"#C4161C":"#0B6B3A"}
+  function u8(s){s=s.replace(/-/g,"+").replace(/_/g,"/");var r=atob(s+"===".slice((s.length+3)%4)),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
+  try{d.getElementById("kpk").value=localStorage.getItem("sama_phone_key")||""}catch(e){}
+  b.addEventListener("click",function(){dlg.hidden=false;msg("")});d.getElementById("kx").addEventListener("click",function(){dlg.hidden=true});
+  d.getElementById("kgo").addEventListener("click",async function(){
+    var H=(window.SAMA_HUB||"").replace(/\/$/,""),K=d.getElementById("kpk").value.trim();
+    if(!H)return msg("خدمة التنبيه لم تُربط بعد. أكمل خطوات الإعداد أولًا.",1);if(!K)return msg("الصق مفتاح الجوال.",1);
+    if(!("serviceWorker"in navigator)||!("PushManager"in window))return msg("هذا المتصفح لا يدعم التنبيهات. على الآيفون افتح الموقع من أيقونته المثبتة على الشاشة الرئيسية.",1);
+    try{msg("جاري التفعيل…");var perm=await Notification.requestPermission();if(perm!=="granted")return msg("لم تسمح بالإشعارات. فعّلها من إعدادات الجوال للتطبيق ثم أعد المحاولة.",1);
+      var au={headers:{authorization:"Bearer "+K}},r=await fetch(H+"/push/key",au);if(r.status===401)return msg("المفتاح غير صحيح.",1);if(!r.ok)return msg("تعذر الوصول للخدمة ("+r.status+").",1);
+      var key=(await r.json()).key,reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(key)});
+      var s=await fetch(H+"/push/subscribe",{method:"POST",headers:{authorization:"Bearer "+K,"content-type":"application/json"},body:JSON.stringify(sub.toJSON())});if(!s.ok)return msg("تعذر حفظ الاشتراك ("+s.status+").",1);
+      var sj=await s.json();try{localStorage.setItem("sama_phone_key",K)}catch(e){}
+      await fetch(H+"/push/test",{method:"POST",headers:{authorization:"Bearer "+K}});
+      msg("تم التفعيل ✅ وصلك الآن إشعار تجريبي."+(sj.error?" تنبيه: الخدمة لا تقرأ طلبات الموقع بعد ("+sj.error+").":""))
+    }catch(e){msg("حصل خطأ: "+(e&&e.message||e),1)}})
+})();
+
+/* فتح وضع الإدارة من الجوال المثبّت: 5 ضغطات متتالية على عنوان الرئيسية */
+(function(){var h=d.querySelector("#khm h1");if(!h)return;var n=0,t=0;h.addEventListener("click",function(){var now=Date.now();n=now-t<1500?n+1:1;t=now;if(n>=5){n=0;try{localStorage.setItem("sama_admin",B.classList.contains("adm")?"0":"1")}catch(e){}location.reload()}})})();
 })();

@@ -488,7 +488,8 @@ var TRK=(function(){
   function ev(kind,ref,emp,ch){if(owner)return;var k=kind+"|"+(ref||"");if(seen[k])return;mark(k);send({kind:kind,ref:ref||"",emp:emp||"",ch:ch||(emp?"auto":"")})}
   ev("view");
   document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"],a[href^="tel:"]');if(!a)return;if(a.hasAttribute("data-tm")||(a.hasAttribute("data-pt")&&TM.on(a.getAttribute("data-pt"))))return;var dg=document.getElementById("dlg");ev("wa",dg&&dg.open&&cur&&dg.contains(a)?"wa:"+ck(cur):a.id||(a.href.indexOf("tel:")===0?"tel":"wa"),a.getAttribute("data-emp")||"")},true);
-  return {lead:function(o){o.kind="lead";send(o)},ev:ev};
+  function nudge(){try{var h=window.SAMA_HUB;if(h)fetch(h.replace(/\/$/,"")+"/nudge",{method:"POST",keepalive:true}).catch(function(){})}catch(e){}}
+  return {lead:function(o){o.kind="lead";var p=send(o);if(p&&p.then)p.then(nudge,nudge);else nudge()},ev:ev};
 })();
 var _oc=openCar;openCar=function(i){_oc(i);try{TRK.ev("car",ck(cars[i]))}catch(e){}};
 
